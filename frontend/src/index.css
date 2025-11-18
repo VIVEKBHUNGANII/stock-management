@@ -1,0 +1,90 @@
+/* Sticky first row (header) */
+.sticky-header th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Scrollable table wrapper */
+.scrollable-table {
+  max-width: 100%;
+  overflow-x: auto; /* horizontal scroll if too many columns */
+  max-height: 70vh; /* vertical scroll if too many rows */
+  overflow-y: auto;
+}
+
+/* Optional: improve mobile view */
+.table-responsive table {
+  min-width: 600px; /* ensures horizontal scroll on small screens */
+}
+
+/* for smooth animation product summary in product list  */
+/* 🔹 Card hover + highlight when open */
+.product-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.product-card.open {
+  background-color: #f8f9fa;
+}
+
+/* 🔹 Smooth expand/collapse animation */
+.expandable {
+  max-height: 0;
+  opacity: 0;
+  transform: scaleY(0.98);
+  transition: max-height 0.6s ease, opacity 0.4s ease, transform 0.4s ease;
+  overflow: hidden;
+}
+
+.expandable.open {
+  max-height: 1000px;
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* 🔹 Return table always fits screen width */
+.return-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.return-table-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.return-table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.return-table-wrapper th,
+.return-table-wrapper td {
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 🔹 Smooth appearance of summary content */
+.summary {
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

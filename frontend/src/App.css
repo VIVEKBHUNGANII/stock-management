@@ -1,0 +1,52 @@
+/* 🔹 Center title and shrink font on small screens */
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 576px) {
+  .app-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* 🔹 Company select layout */
+.company-select-row select {
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .company-select-row select {
+    max-width: 250px;
+  }
+}
+
+/* 🔹 Cards responsive look */
+.responsive-card {
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.responsive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 🔹 General mobile adjustments */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1rem;
+  }
+
+  button.btn {
+    width: 30%;
+  }
+
+  label {
+    font-size: 0.95rem;
+  }
+
+  select.form-select {
+    font-size: 0.95rem;
+  }
+}
